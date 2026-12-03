@@ -2,11 +2,11 @@ backend:
   name: github
   repo: pdavlin/veil-ncss-monorepo
   branch: main
-  # Shared Cloudflare Workers OAuth proxy, NCSS brand host — see
-  # docs/cms-decision.md (amendment 2026-10-23). base_url must match the
-  # worker's custom-domain route in auth/cf-worker/wrangler.toml.
-  base_url: https://auth.ncss.build
-  auth_endpoint: auth
+  # Sign-in goes through Netlify's built-in GitHub OAuth provider on the
+  # ncss-monorepo site (GitHub OAuth app callback:
+  # https://api.netlify.com/auth/done). auth.ncss.build has no DNS record,
+  # so the Cloudflare Workers proxy is not in use for NCSS.
+  site_domain: ncss-monorepo.netlify.app
 
 # Uploads land in the repo. The {% image %} shortcode resolves any /-rooted
 # path under src/, so uploaded images get the same avif/webp pipeline as the
