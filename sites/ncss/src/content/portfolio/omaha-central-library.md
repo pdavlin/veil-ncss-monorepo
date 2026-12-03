@@ -11,6 +11,8 @@ featuredVideo:
   poster: /assets/video/omaha-central-library.jpg
   alt: Omaha Central Library aerial video
 metadata:
+  - label: Award
+    value: "World Architectural Festival Award: Interiors for Public Buildings"
   - label: Scope of Work
     value: 12 24 13 - Roller Window Shades
   - label: Scope of Work
@@ -29,8 +31,6 @@ metadata:
     value: Alley Poyner Macchietto Architecture
   - label: Engineer
     value: HDR
-  - label: Award
-    value: "World Architectural Festival Award: Interiors for Public Buildings"
 media:
   - type: image
     src: /assets/img/portfolio/omaha-central-library-1.jpg
