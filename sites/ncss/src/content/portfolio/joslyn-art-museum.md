@@ -1,66 +1,68 @@
 ---
 layout: layouts/portfolio-detail.njk
-title: "Joslyn Art Museum"
+title: Joslyn Art Museum
 date: 2026-06-01
-location: "Omaha, NE"
+location: Omaha, NE
 cardImage:
-  src: "/assets/img/portfolio/joslyn-art-museum-card.jpg"
-  alt: "Joslyn Art Museum"
+  src: /assets/img/portfolio/joslyn-art-museum-card.jpg
+  alt: Joslyn Art Museum
+featuredVideo:
+  youtube: https://youtu.be/QsJCXN2XgN0?si=BG4E2ehAKjOF6qXo
 metadata:
-  - label: "Scope of Work"
-    value: "12 24 13 - Roller Window Shades"
-  - label: "Scope of Work"
-    value: "12 22 00 - Drapery"
-  - label: "Manufacturing Partner"
-    value: "Draper (Roller Window Shades)"
-  - label: "Manufacturing Partner"
-    value: "Guillaume Janssen (Custom Skylight Shades)"
-  - label: "Manufacturing Partner"
-    value: "Tri-Tex (Drapery)"
-  - label: "General Contractor"
-    value: "Kiewit Building Group"
-  - label: "Design Architect"
-    value: "Snøhetta"
-  - label: "Architect of Record"
-    value: "APMA"
-  - label: "MEP Engineer"
-    value: "Morrissey"
-  - label: "Award"
-    value: "Prix Versailles - Special Prize for Exterior (2025)"
-  - label: "Award"
-    value: "ACCE - Grand Award for Building / Technology Systems (2025)"
-  - label: "Award"
-    value: "USA Today 10Best - Art Museum"
-  - label: "Award"
-    value: "Laurels Award - People-Centered Design (2024)"
+  - label: Scope of Work
+    value: 12 24 13 - Roller Window Shades
+  - label: Scope of Work
+    value: 12 22 00 - Drapery
+  - label: Manufacturing Partner
+    value: Draper (Roller Window Shades)
+  - label: Manufacturing Partner
+    value: Guillaume Janssen (Custom Skylight Shades)
+  - label: Manufacturing Partner
+    value: Tri-Tex (Drapery)
+  - label: General Contractor
+    value: Kiewit Building Group
+  - label: Design Architect
+    value: Snøhetta
+  - label: Architect of Record
+    value: APMA
+  - label: MEP Engineer
+    value: Morrissey
+  - label: Award
+    value: Prix Versailles - Special Prize for Exterior (2025)
+  - label: Award
+    value: ACCE - Grand Award for Building / Technology Systems (2025)
+  - label: Award
+    value: USA Today 10Best - Art Museum
+  - label: Award
+    value: Laurels Award - People-Centered Design (2024)
 media:
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-1.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-1.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-2.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-2.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-3.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-3.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-4.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-4.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-5.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-5.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-6.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-6.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-7.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-7.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-8.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-8.jpg
+    alt: Joslyn Art Museum
   - type: image
-    src: "/assets/img/portfolio/joslyn-art-museum-9.jpg"
-    alt: "Joslyn Art Museum"
+    src: /assets/img/portfolio/joslyn-art-museum-9.jpg
+    alt: Joslyn Art Museum
 ---
 
 In 2021 the famed Joslyn Art Museum broke ground on a stunning $100M+, 42,000 SF expansion that will usher in a new standard for museum design and construction.
