@@ -7,7 +7,7 @@ cardImage:
   src: /assets/img/portfolio/joslyn-art-museum-card.jpg
   alt: Joslyn Art Museum
 featuredVideo:
-  youtube: https://youtu.be/QsJCXN2XgN0?si=BG4E2ehAKjOF6qXo
+  youtube: ""
 metadata:
   - label: Scope of Work
     value: 12 24 13 - Roller Window Shades
