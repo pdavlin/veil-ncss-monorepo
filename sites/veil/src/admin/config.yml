@@ -108,9 +108,10 @@ collections:
               - name: image
                 label: Image
                 widget: object
+                required: false
                 fields:
-                  - { name: src, label: Image, widget: image, choose_url: false }
-                  - { name: alt, label: Alt, widget: string }
+                  - { name: src, label: Image, widget: image, choose_url: false, required: false }
+                  - { name: alt, label: Alt, widget: string, required: false }
               - { name: label, label: Label, widget: string, required: false }
               - { name: caption, label: Caption, widget: text, required: false }
           - name: services
@@ -311,7 +312,7 @@ collections:
           - { name: src, label: Video, widget: file, choose_url: false, required: false, hint: 'MP4 (H.264) only. Keep it under 20 MB: every upload stays in the site repository.' }
           - { name: youtube, label: YouTube link, widget: string, required: false, hint: 'Optional. Paste the link from the YouTube Share button. If set, the page shows a YouTube player under the title and ignores the MP4 and display style.' }
           - { name: poster, label: Poster image, widget: image, choose_url: false, required: false, hint: 'Shows before the video plays, and in place of the video for visitors who turn off motion.' }
-          - { name: alt, label: Alt text, widget: string }
+          - { name: alt, label: Alt text, widget: string, required: false, hint: 'Describe the video. Leave empty to use the project name.' }
           - name: style
             label: Display style
             widget: select

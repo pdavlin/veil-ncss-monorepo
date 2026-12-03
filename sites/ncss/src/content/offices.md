@@ -5,7 +5,7 @@ title: offices
 description: NCSS local teams in Omaha, Nashville, Kansas City, Des Moines, and Minneapolis.
 titleText: local teams
 intro: |
-  <p>From the Midwest to the Southeast, NCSS has grown by staying close to the projects we build. Find the office nearest you or reach out and we'll route you to the right team.</p>
+  From the Midwest to the Southeast, NCSS has grown by staying close to the projects we build. Find the office nearest you or reach out and we'll route you to the right team.
 offices:
   - name: Omaha, NE
     address: |

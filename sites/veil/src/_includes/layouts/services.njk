@@ -11,14 +11,15 @@
       {% include "page-title.njk" %}
       {#- The sidebar rail renders only when intro or drawing is set; without
          either, the service list takes the full width instead of an empty rail. #}
-      {%- set hasSidebar = intro or drawing %}
+      {%- set hasDrawing = drawing and drawing.image and drawing.image.src %}
+      {%- set hasSidebar = intro or hasDrawing %}
       <div class="stack-grid{% if hasSidebar %} stack-grid--services{% endif %}" style="margin-block-start: var(--space-l);">
         {%- if hasSidebar %}
         <div class="services-sidebar">
           {% if intro %}
             <div class="services-sidebar__intro prose__body">{{ intro | md | safe }}</div>
           {% endif %}
-          {% if drawing %}
+          {% if hasDrawing %}
             {% set drawing = drawing %}
             {% include "technical-drawing.njk" %}
           {% endif %}

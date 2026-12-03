@@ -5,7 +5,7 @@ title: research
 description: Research and articles from the NCSS team on commercial shading.
 titleText: research
 intro: |
-  <p>A curiosity for the science of the built environment is what helped lay the foundation for what is now NCSS. Research – in conjunction with the consulting firm veil | engineered shading – is a critical part of answering why and how people experience our spaces. Let's rewrite the definition of high performance shading design.</p>
+  A curiosity for the science of the built environment is what helped lay the foundation for what is now NCSS. Research – in conjunction with the consulting firm veil | engineered shading – is a critical part of answering why and how people experience our spaces. Let's rewrite the definition of high performance shading design.
 articles:
   - category: research
     title: convention center design - peek behind the shade
