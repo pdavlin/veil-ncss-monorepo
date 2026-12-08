@@ -5,7 +5,8 @@
  *
  * Rules:
  *   1. Settings outside `collections` match across brands, except the brand
- *      URLs and paths (base_url, site_url, display_url, media_folder).
+ *      URLs and paths (base_url, site_url, display_url, media_folder) and the
+ *      auth settings (auth_endpoint, site_domain).
  *   2. File entries that use the same layout (the hidden `layout` field's
  *      default) match across brands and within a brand. Folder collections
  *      with the same name match across brands. "Match" ignores file, folder,
@@ -33,8 +34,17 @@ const NOT_IN_CMS = new Set(['src/content/index.md']);
 
 // Keys that may differ between paired entries.
 const IGNORED_KEYS = new Set(['file', 'folder', 'filter', 'label', 'label_singular', 'default']);
-// Settings that may differ between the two configs.
-const BRAND_SETTINGS = new Set(['base_url', 'site_url', 'display_url', 'media_folder']);
+// Settings that may differ between the two configs. auth_endpoint and
+// site_domain are per-brand: NCSS signs in through Netlify's GitHub OAuth
+// provider, Veil through its own auth function.
+const BRAND_SETTINGS = new Set([
+  'base_url',
+  'site_url',
+  'display_url',
+  'media_folder',
+  'auth_endpoint',
+  'site_domain',
+]);
 
 interface Field {
   name: string;
