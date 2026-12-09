@@ -73,7 +73,7 @@ collections:
                 widget: object
                 fields:
                   - { name: label, label: Label, widget: string }
-                  - { name: href, label: URL (page or PDF), widget: string }
+                  - { name: href, label: Link (PDF or page), widget: file, choose_url: true, hint: 'Upload or choose a PDF, or use "Insert from URL" for a page such as /contact/. A PDF link gets a download icon.' }
               - name: position
                 label: Position
                 widget: select
@@ -143,6 +143,7 @@ collections:
                     fields:
                       - { name: name, label: Company name, widget: string, hint: 'Shows under the logo.' }
                       - { name: logo, label: Logo image, widget: image, choose_url: false }
+                      - { name: href, label: Link, widget: string, required: false, hint: 'Optional. The company website, e.g. https://example.com. The logo then opens it in a new tab.' }
               - { name: note, label: Note under the logos, widget: string, required: false }
 
       - file: sites/ncss/src/content/research.md

@@ -134,7 +134,7 @@ collections:
                 widget: object
                 fields:
                   - { name: label, label: Label, widget: string }
-                  - { name: href, label: URL (page or PDF), widget: string }
+                  - { name: href, label: Link (PDF or page), widget: file, choose_url: true, hint: 'Upload or choose a PDF, or use "Insert from URL" for a page such as /contact/. A PDF link gets a download icon.' }
               - name: position
                 label: Position
                 widget: select
