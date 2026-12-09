@@ -4,6 +4,7 @@ import nunjucks from 'nunjucks';
 import { registerComponents, registerImageShortcode } from '@veil-ncss/components/eleventy.config.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { absoluteUrl, organizationJsonLd, projectJsonLd } from './lib/structured-data.js';
 
 export default function (eleventyConfig) {
   const here = path.dirname(fileURLToPath(import.meta.url));
@@ -48,6 +49,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('itemCount', (groups) =>
     Array.isArray(groups) ? groups.reduce((n, g) => n + (Array.isArray(g?.items) ? g.items.length : 0), 0) : 0,
   );
+
+  // SEO head helpers (see lib/structured-data.js and layouts/base.njk).
+  // `path | absoluteUrl(site.url)` makes a /-rooted path absolute.
+  eleventyConfig.addFilter('absoluteUrl', (src, siteUrl) => absoluteUrl(src, siteUrl));
+  // Organization + one LocalBusiness per office, from src/content/offices.md.
+  eleventyConfig.addFilter('organizationJsonLd', (site, all) => {
+    const officesPage = (all ?? []).find((p) => p.inputPath.endsWith('/content/offices.md'));
+    return organizationJsonLd(site, officesPage?.data.offices);
+  });
+  eleventyConfig.addFilter('projectJsonLd', (project, site) => projectJsonLd(project, site));
 
   // Local-image responsive pipeline (avif/webp + srcset + width/height).
   // Shared logic lives in the components package so both brands stay in sync.

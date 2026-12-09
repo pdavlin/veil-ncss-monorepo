@@ -15,6 +15,14 @@ export default {
     height: 567,
   },
   tagline: 'National Commercial Shading Solutions',
+  // Default link-preview image (og:image / twitter:image). 1200x630, cut
+  // from the Arthur project card. Pages can override with `ogImage`.
+  ogImage: {
+    src: '/assets/img/social/og-default.jpg',
+    alt: 'Black roller shades over tall windows in a lounge at The Arthur',
+    width: 1200,
+    height: 630,
+  },
   url: 'https://ncss.build',
   // Sitemap per the 2026-09 copy rewrite. "about." is a dropdown (client
   // note: "drop-down tab at the top, re. Contexture") grouping the

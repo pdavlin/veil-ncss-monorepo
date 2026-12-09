@@ -23,6 +23,9 @@
 
   The markdown body becomes the project description (rendered as `content`).
 #}
+{% block head %}
+    <script type="application/ld+json">{{ { title: title, url: page.url, description: metaDescription, location: location, cardImage: cardImage, media: media } | projectJsonLd(site) | safe }}</script>
+{% endblock %}
 {% block content %}
   {%- set _youtubeId = (featuredVideo.youtube if featuredVideo else '') | youtubeId %}
   {%- set _videoHero = featuredVideo and featuredVideo.src and not _youtubeId and featuredVideo.style != 'inline' %}
