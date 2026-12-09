@@ -304,10 +304,10 @@ collections:
         label: Card image
         widget: object
         required: false
-        hint: 'Projects without a card image are hidden from the portfolio grid and home page.'
+        hint: 'Optional. Without one, the card uses the featured video poster, then the first project image, then a gray placeholder.'
         fields:
-          - { name: src, label: Image, widget: image, choose_url: false }
-          - { name: alt, label: Alt, widget: string }
+          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+          - { name: alt, label: Alt, widget: string, required: false }
       - name: featuredVideo
         label: Featured video
         widget: object
