@@ -103,6 +103,31 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: navLabel, label: Menu label, widget: string, required: false, hint: 'Optional shorter name for the product lines menu. Leave empty to use the title.' }
               - { name: body, label: Body, widget: markdown, required: false }
+              - name: options
+                label: Option cards
+                widget: object
+                required: false
+                collapsed: true
+                hint: 'Optional. A heading, intro and grid of cards under the category text, for example the pergola roof configurations. Leave empty for no cards.'
+                fields:
+                  - { name: heading, label: Heading, widget: string, required: false }
+                  - { name: intro, label: Intro, widget: markdown, required: false }
+                  - name: items
+                    label: Cards
+                    widget: list
+                    required: false
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - { name: body, label: Text, widget: text, required: false }
+                      - name: image
+                        label: Image
+                        widget: object
+                        required: false
+                        hint: 'Optional. Shows above the title.'
+                        fields:
+                          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+                          - { name: alt, label: Alt, widget: string, required: false }
               - name: groups
                 label: Manufacturer groups
                 widget: list
