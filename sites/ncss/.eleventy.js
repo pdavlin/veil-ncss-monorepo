@@ -49,6 +49,15 @@ export default function (eleventyConfig) {
     Array.isArray(groups) ? groups.reduce((n, g) => n + (Array.isArray(g?.items) ? g.items.length : 0), 0) : 0,
   );
 
+  // `date | postDate` — "December 8, 2026". UTC so a bare YYYY-MM-DD never
+  // slips a day in the build machine's timezone.
+  eleventyConfig.addFilter('postDate', (value) => {
+    const d = value ? new Date(value) : null;
+    return d && !Number.isNaN(d.getTime())
+      ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+      : '';
+  });
+
   // Local-image responsive pipeline (avif/webp + srcset + width/height).
   // Shared logic lives in the components package so both brands stay in sync.
   registerImageShortcode(eleventyConfig, { eleventyImage, siteRoot: here });
@@ -76,6 +85,17 @@ export default function (eleventyConfig) {
 
     return projects;
   });
+
+  // `draft: true` pages are skipped on `eleventy` (build) and shown on
+  // `eleventy --serve`, so a draft never ships but can be previewed locally.
+  eleventyConfig.addPreprocessor('drafts', '*', (data) => {
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === 'build') return false;
+  });
+
+  // Blog posts, newest first.
+  eleventyConfig.addCollection('blog', (api) =>
+    api.getFilteredByGlob('src/content/blog/*.md').sort((a, b) => b.date - a.date),
+  );
 
   return {
     dir: {

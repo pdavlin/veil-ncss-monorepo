@@ -574,4 +574,24 @@
       gap: var(--space-2xl);
     }
   }
+
+  /* blog: list cards reuse project-card; left-aligned text with a summary */
+  .blog-card__body {
+    justify-items: start;
+    text-align: start;
+  }
+  .blog-card__summary {
+    margin: 0;
+    color: var(--color-text-default);
+  }
+  .blog-post__cover {
+    margin: var(--space-m) 0 0;
+    max-width: var(--measure-prose);
+  }
+  .blog-post__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-m);
+  }
 }
