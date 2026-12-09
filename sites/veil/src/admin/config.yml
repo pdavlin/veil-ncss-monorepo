@@ -293,6 +293,7 @@ collections:
       - { name: layout, label: Layout, widget: hidden, default: layouts/portfolio-detail.njk }
       - { name: title, label: Project name, widget: string }
       - { name: seoTitle, label: SEO title, widget: string, required: false, hint: 'Optional. Sets the browser tab and search result title. Leave empty to use the project name.' }
+      - { name: description, label: Meta description, widget: text, required: false, hint: 'Optional. One or two sentences for search results and link previews.' }
       - { name: date, label: Date added, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Drives ordering — newest first.' }
       - { name: location, label: Location, widget: string, required: false, hint: 'e.g. "Omaha, NE"' }
       - { name: brands, label: 'Site visibility (legacy)', widget: select, multiple: true, options: ['veil', 'ncss'], required: false, hint: 'Leave empty to show on this site. Only used by projects carried over from the shared-content era.' }
