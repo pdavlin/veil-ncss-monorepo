@@ -380,6 +380,30 @@
     margin-block-start: 0;
   }
 
+  /* office market page */
+  .market-hero {
+    margin-block-start: var(--space-l);
+  }
+  .market-hero img,
+  .market-hero picture {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .market-layout {
+    margin-block-start: var(--space-xl);
+  }
+  .market-subhead {
+    margin-block: var(--space-l) var(--space-xs);
+  }
+  .market-contact__lines {
+    margin-block-start: var(--space-m);
+  }
+  .market-layout + .market-subhead,
+  .market-subhead + .project-grid {
+    margin-block-start: var(--space-s);
+  }
+
   /* numbered-service-cards list */
   .service-list {
     list-style: none;
