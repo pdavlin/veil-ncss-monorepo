@@ -214,6 +214,7 @@ collections:
                 fields:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string }
+              - { name: kicker, label: Date and place line, widget: string, required: false, hint: 'Small all-caps line above the summary, e.g. "2022 · multiple healthcare systems · omaha, ne".' }
               - { name: summary, label: Summary, widget: markdown, required: false }
               - { name: takeaways, label: Takeaways, widget: list, field: { name: item, label: Item, widget: string }, required: false }
               - { name: href, label: Link, widget: string, required: false }
