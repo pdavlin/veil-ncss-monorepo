@@ -15,7 +15,7 @@
       options?     { heading?, intro? (markdown),     optional card grid under the
                      items: [{ title, body?,          description, e.g. pergola
                        image?: { src, alt } }] }      roof configurations
-      groups?      [{ heading?, items: [{ name, logo? }] }]
+      groups?      [{ heading?, items: [{ name, logo?, href? }] }]
                                                       manufacturers; heading labels a
                                                       group (e.g. "Hardware")
       note?        string                             line under the logos
@@ -74,7 +74,7 @@
                 {% if group.heading %}<h3 class="product-line__group">{{ group.heading }}</h3>{% endif %}
                 {% set _logos = [] %}
                 {% for item in group.items %}
-                  {% set _ = _logos.push({ src: item.logo, alt: item.name }) %}
+                  {% set _ = _logos.push({ src: item.logo, alt: item.name, href: item.href }) %}
                 {% endfor %}
                 {% set logoGrid = { label: (group.heading or category.title) ~ ' manufacturers', logos: _logos, captions: true } %}
                 {% include "logo-grid.njk" %}

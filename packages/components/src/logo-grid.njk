@@ -2,7 +2,8 @@
   logo-grid — responsive wall of partner / manufacturer logos.
   Expects: logoGrid = {
     label?: string                  accessible name for the list, e.g. "Roller shade manufacturers"
-    logos: [{ src, alt }]           alt is the company name (logos carry meaning)
+    logos: [{ src, alt, href? }]    alt is the company name (logos carry meaning);
+                                    href links the logo (opens in a new tab)
     captions?: boolean              show the company name under each tile; the logo
                                     image then takes an empty alt so the name is read once
   }
@@ -13,6 +14,7 @@
     {% if logo.src %}
       {% set _alt = '' if logoGrid.captions else (logo.alt or '') %}
       <li class="logo-grid__item">
+        {% if logo.href %}<a class="logo-grid__link" href="{{ logo.href }}" target="_blank" rel="noopener">{% endif %}
         {% if logoGrid.captions %}<span class="logo-grid__tile">{% endif %}
         {% if logo.src.startsWith('http') %}
           <img class="logo-grid__image" src="{{ logo.src }}" alt="{{ _alt }}" loading="lazy" decoding="async" />
@@ -20,6 +22,7 @@
           {% image logo.src, _alt, "200px", "lazy", "logo-grid__image" %}
         {% endif %}
         {% if logoGrid.captions %}</span><span class="logo-grid__caption">{{ logo.alt }}</span>{% endif %}
+        {% if logo.href %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
       </li>
     {% endif %}
   {% endfor %}

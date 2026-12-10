@@ -51,6 +51,28 @@
     color: var(--color-text-default);
   }
 
+  /* optional link around a logo: fills the tile, or the tile + caption */
+  .logo-grid__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .logo-grid--captioned .logo-grid__link {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+  }
+  .logo-grid__link:hover .logo-grid__tile {
+    border-color: var(--color-border-strong);
+  }
+  .logo-grid__link:hover .logo-grid__caption {
+    text-decoration: underline;
+  }
+
   /* the responsive-image pipeline wraps the logo in <picture>; let the
      wrapper fill the tile so the inner <img> can contain-fit against it. */
   .logo-grid__item picture {
