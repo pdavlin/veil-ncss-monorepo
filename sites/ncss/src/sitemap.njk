@@ -1,0 +1,20 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#-
+  Every public HTML page in collections.all, so new pages and collections
+  show up without edits here. Left out: pages with no output (permalink:
+  false), draft: true, noindex: true, anything under /admin/, and non-HTML
+  outputs (feeds etc.). Opt a page out with `eleventyExcludeFromCollections`
+  or `noindex: true`.
+-#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for entry in collections.all | sort(false, false, 'url') %}
+  {%- set _url = entry.url %}
+  {%- if _url and not entry.data.draft and not entry.data.noindex and not (_url | string).startsWith('/admin/') and ((_url | string).endsWith('/') or (_url | string).endsWith('.html')) %}
+  <url><loc>{{ _url | absoluteUrl(site.url) }}</loc></url>
+  {%- endif %}
+{%- endfor %}
+</urlset>
