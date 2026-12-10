@@ -1,6 +1,7 @@
 @layer components {
   .contact-form {
     display: grid;
+    align-content: start;
     gap: var(--space-m);
   }
   .contact-form__heading {
@@ -17,8 +18,11 @@
   .contact-form__hp {
     display: none;
   }
+  /* align-content: start keeps rows at their natural height when a taller
+     neighbouring column stretches the grid */
   .contact-form__form {
     display: grid;
+    align-content: start;
     gap: var(--space-m);
   }
   @media (min-width: 768px) {
@@ -34,6 +38,7 @@
   }
   .contact-form__field {
     display: grid;
+    align-content: start;
     gap: var(--space-2xs);
   }
   .contact-form__field > span {
@@ -51,7 +56,8 @@
     color: var(--color-text-default);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    padding: var(--space-s);
+    line-height: 1.4;
+    padding: var(--space-xs) var(--space-s);
     min-height: var(--target-size-min);
   }
   .contact-form__field input:focus,
@@ -61,8 +67,7 @@
   }
   .contact-form__field textarea {
     resize: vertical;
-    min-height: 6em;
-    line-height: var(--leading-snug);
+    min-height: 0;
   }
   .contact-form__submit {
     justify-self: start;
