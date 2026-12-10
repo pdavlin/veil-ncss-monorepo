@@ -1,0 +1,37 @@
+{% extends "layouts/base.njk" %}
+{#
+  Blog post page.
+
+  Frontmatter (set in the CMS Blog collection):
+    title        string
+    date         YYYY-MM-DD
+    author?      string
+    description? string               meta description and list-page summary
+    cover?       { src, alt }
+    draft?       boolean              true = not built
+
+  The markdown body is the post (rendered as `content`).
+#}
+{% block content %}
+  <section class="page-section">
+    <div class="page-section__inner">
+      {% set backLink = { label: 'Back to blog', href: '/blog/' } %}
+      {% include "back-link.njk" %}
+
+      <p class="kicker" style="margin-block-start: var(--space-m);">blog.</p>
+      {% set pageTitle = { text: title, as: 'h1' } %}
+      {% include "page-title.njk" %}
+      <p class="kicker" style="margin-block-start: var(--space-2xs);">{{ page.date | postDate }}{% if author %} · {{ author }}{% endif %}</p>
+
+      {% if cover and cover.src %}
+        <figure class="blog-post__cover">
+          {% image cover.src, (cover.alt or title), "(min-width: 960px) 960px, 100vw", "eager" %}
+        </figure>
+      {% endif %}
+
+      <div class="prose__body" style="max-width: var(--measure-prose); margin-block-start: var(--space-m);">
+        {{ content | safe }}
+      </div>
+    </div>
+  </section>
+{% endblock %}
