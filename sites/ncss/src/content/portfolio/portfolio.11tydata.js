@@ -9,8 +9,36 @@
 // project on this build, which combined with the `projects` collection
 // filter in .eleventy.js keeps brand-restricted projects fully invisible
 // on the brands they don't belong to.
+// First paragraph of a markdown write-up as plain text, cut to about 160
+// characters at a word boundary. Fallback meta description for projects
+// that have no description of their own.
+const MAX_DESCRIPTION = 160;
+function excerpt(markdown) {
+  if (typeof markdown !== 'string') return '';
+  const body = markdown.replace(/^---[\s\S]*?\n---\s*\n/, '');
+  const paragraph = body
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !/^(#|<|!\[|\{%|-{3,})/.test(p));
+  if (!paragraph) return '';
+  const text = paragraph
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[*_`]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= MAX_DESCRIPTION) return text;
+  const cut = text.slice(0, MAX_DESCRIPTION - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.\u2013\u2014-]+$/, '')}\u2026`;
+}
+
 export default {
   eleventyComputed: {
+    // base.njk renders metaDescription in place of description when set.
+    metaDescription: (data) => {
+      if (data.page.fileSlug === 'portfolio') return data.description;
+      return data.description || excerpt(data.page.rawInput) || undefined;
+    },
     // Image for the grid and home cards. Uses the card image when one is set,
     // else the video poster, else the first gallery image, else a neutral
     // placeholder, so a project saved without a card image still shows up.
