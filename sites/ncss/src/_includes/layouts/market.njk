@@ -1,0 +1,81 @@
+{% extends "layouts/base.njk" %}
+{#
+  Office market page — one per market, at /offices/<slug>/.
+  Built only when `published: true` (see content/markets/markets.11tydata.js).
+
+  Frontmatter contract:
+    title         string                   page title (meta title)
+    description?  string                   meta description
+    market        string                   market name, shown as the page heading
+    published     boolean                  false keeps the page out of the build
+    address?      string (multi-line)
+    phone?        string
+    email?        string
+    serviceArea?  string (markdown)        places this office serves
+    hero?         { src, alt? }            optional wide image under the heading
+    projects?     [string]                 file slugs of portfolio projects
+    map?          { image?: { src, alt? }, href? }
+                                           shown when address is set; see map-block.njk
+  The markdown body is the intro.
+#}
+{% block content %}
+  <section class="page-section">
+    <div class="page-section__inner">
+      {% set backLink = { label: 'All offices', href: '/offices/' } %}
+      {% include "back-link.njk" %}
+      {% set pageTitle = { text: market, as: 'h1' } %}
+      {% include "page-title.njk" %}
+
+      {% if hero and hero.src %}
+        <div class="market-hero">
+          {% if hero.src.startsWith('http') %}
+            <img src="{{ hero.src }}" alt="{{ hero.alt or market }}" decoding="async" />
+          {% else %}
+            {% image hero.src, (hero.alt or market), "(min-width: 1200px) 1100px, 100vw", "eager" %}
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="market-layout stack-grid stack-grid--two-up">
+        <div class="market-main">
+          {% if content | trim %}<div class="prose__body">{{ content | safe }}</div>{% endif %}
+          {% if serviceArea %}
+            <h2 class="kicker market-subhead">Service area</h2>
+            <div class="prose__body">{{ serviceArea | md | safe }}</div>
+          {% endif %}
+        </div>
+
+        <div class="market-contact">
+          {% if address %}
+            {% set mapBlock = { heading: 'Office', address: address, href: (map.href if map else ''), image: (map.image if map else '') } %}
+            {% include "map-block.njk" %}
+          {% endif %}
+          {% if phone or email %}
+            <p class="market-contact__lines">
+              {% if phone %}<a href="tel:{{ phone | replace(r/[^0-9+]/g, '') }}">{{ phone }}</a><br />{% endif %}
+              {% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
+            </p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% set _local = [] %}
+      {% for slug in projects or [] %}
+        {% for entry in collections.projects %}
+          {% if entry.fileSlug == slug and entry.data.cardImage and entry.data.cardImage.src %}
+            {% set _local = (_local.push(entry), _local) %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% if _local.length %}
+        <h2 class="kicker market-subhead">Local projects</h2>
+        <ul class="project-grid">
+          {% for entry in _local %}
+            {% set project = { title: entry.data.title, href: entry.url, image: entry.data.cardImage } %}
+            <li>{% include "project-card.njk" %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
