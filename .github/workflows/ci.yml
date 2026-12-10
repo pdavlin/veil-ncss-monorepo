@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -57,7 +57,7 @@ jobs:
         run: pnpm exec tsx scripts/two-brand-smoke.ts
 
   lighthouse:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     continue-on-error: true
 
@@ -157,7 +157,7 @@ jobs:
   # set the PSI_API_KEY secret to make it reliable.
   psi:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 15
 
