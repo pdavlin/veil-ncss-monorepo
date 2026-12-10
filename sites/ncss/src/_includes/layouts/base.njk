@@ -3,8 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% if title %}{{ title }} — {{ site.shortName or site.name }}{% else %}{{ site.name }}{% endif %}</title>
-    {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+    {#- seoTitle (optional) replaces the whole <title>; otherwise "<title> — NCSS" #}
+    {%- set _docTitle = seoTitle or ((title ~ ' — ' ~ (site.shortName or site.name)) if title else site.name) %}
+    <title>{{ _docTitle }}</title>
+    <meta property="og:title" content="{{ _docTitle }}" />
+    {%- set _docDescription = metaDescription or description %}
+    {% if _docDescription %}<meta name="description" content="{{ _docDescription }}" />
+    <meta property="og:description" content="{{ _docDescription }}" />{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" />
