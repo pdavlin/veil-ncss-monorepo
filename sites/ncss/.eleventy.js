@@ -68,13 +68,6 @@ export default function (eleventyConfig) {
         return db - da;
       });
 
-    // The portfolio grid and home skip a project with no cardImage. Warn (not fail)
-    // so a project saved from the CMS without an image is not hidden by mistake.
-    const hidden = projects.filter((p) => !p.data.cardImage?.src).map((p) => p.fileSlug);
-    if (hidden.length) {
-      console.warn(`[portfolio] ${hidden.length} project(s) have no cardImage and are hidden from the grid and home: ${hidden.join(', ')}`);
-    }
-
     return projects;
   });
 

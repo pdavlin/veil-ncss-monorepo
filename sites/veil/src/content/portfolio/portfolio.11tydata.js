@@ -11,6 +11,20 @@
 // on the brands they don't belong to.
 export default {
   eleventyComputed: {
+    // Image for the grid and home cards. Uses the card image when one is set,
+    // else the video poster, else the first gallery image, else a neutral
+    // placeholder, so a project saved without a card image still shows up.
+    cardImageResolved: (data) => {
+      if (data.cardImage?.src) {
+        return { src: data.cardImage.src, alt: data.cardImage.alt || data.title };
+      }
+      if (data.featuredVideo?.poster) {
+        return { src: data.featuredVideo.poster, alt: data.featuredVideo.alt || data.title };
+      }
+      const firstImage = (data.media ?? []).find((m) => m?.type === 'image' && m.src);
+      if (firstImage) return { src: firstImage.src, alt: firstImage.alt || data.title };
+      return { src: '/assets/img/portfolio/placeholder-card.png', alt: data.title };
+    },
     permalink: (data) => {
       // portfolio/index.md has fileSlug === 'portfolio' (Eleventy uses the
       // parent dir name when the file is named index). Leave the listing
