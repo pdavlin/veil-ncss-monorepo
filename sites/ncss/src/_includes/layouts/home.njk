@@ -10,15 +10,14 @@
         {% set pageTitle = { text: recentProjects.heading or 'recent projects', as: 'h2' } %}
         {% include "page-title.njk" %}
         <ul class="project-grid">
-          {# count only projects with a cardImage, so an image-less project never shrinks the row #}
           {% set _shown = 0 %}
           {% for entry in collections.projects %}
-            {% if entry.data.cardImage and _shown < (recentProjects.count or 3) %}
+            {% if _shown < (recentProjects.count or 3) %}
               {% set _shown = _shown + 1 %}
               {% set project = {
                 title: entry.data.title,
                 href: entry.url,
-                image: entry.data.cardImage
+                image: entry.data.cardImageResolved
               } %}
               <li>{% include "project-card.njk" %}</li>
             {% endif %}
@@ -78,16 +77,6 @@
         </header>
         {% set contactForm = { action: contactForm.action, formName: contactForm.formName } %}
         {% include "contact-form.njk" %}
-        {% if site.founders %}
-          <ul class="home-contact__founders">
-            {% for founder in site.founders %}
-              <li>
-                {% set founder = { name: founder.name, email: founder.email, phone: founder.phone, variant: 'inline' } %}
-                {% include "founder-card.njk" %}
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
       </div>
     </section>
   {% endif %}

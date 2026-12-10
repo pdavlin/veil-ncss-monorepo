@@ -1,6 +1,6 @@
 {% extends "layouts/base.njk" %}
 {#
-  Contact page — founder cards + optional map block beside the contact form.
+  Contact page — optional map block beside the contact form.
 
   Frontmatter contract:
     titleText?  string                     page title (default "contact")
@@ -17,12 +17,6 @@
 
       <div class="stack-grid stack-grid--two-up" style="margin-block-start: var(--space-xl);">
         <div class="contact-page__details">
-          {% if site.founders %}
-            {% for founder in site.founders %}
-              {% set founder = founder %}
-              {% include "founder-card.njk" %}
-            {% endfor %}
-          {% endif %}
           {%- if mapBlock and mapBlock.address %}
             {% include "map-block.njk" %}
           {% endif %}
