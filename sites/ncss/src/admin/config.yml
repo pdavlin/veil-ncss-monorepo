@@ -103,6 +103,31 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: navLabel, label: Menu label, widget: string, required: false, hint: 'Optional shorter name for the product lines menu. Leave empty to use the title.' }
               - { name: body, label: Body, widget: markdown, required: false }
+              - name: options
+                label: Option cards
+                widget: object
+                required: false
+                collapsed: true
+                hint: 'Optional. A heading, intro and grid of cards under the category text, for example the pergola roof configurations. Leave empty for no cards.'
+                fields:
+                  - { name: heading, label: Heading, widget: string, required: false }
+                  - { name: intro, label: Intro, widget: markdown, required: false }
+                  - name: items
+                    label: Cards
+                    widget: list
+                    required: false
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - { name: body, label: Text, widget: text, required: false }
+                      - name: image
+                        label: Image
+                        widget: object
+                        required: false
+                        hint: 'Optional. Shows above the title.'
+                        fields:
+                          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+                          - { name: alt, label: Alt, widget: string, required: false }
               - name: groups
                 label: Manufacturer groups
                 widget: list
@@ -143,6 +168,7 @@ collections:
                 fields:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string }
+              - { name: kicker, label: Date and place line, widget: string, required: false, hint: 'Small all-caps line above the summary, e.g. "2022 · multiple healthcare systems · omaha, ne".' }
               - { name: summary, label: Summary, widget: markdown, required: false }
               - { name: takeaways, label: Takeaways, widget: list, field: { name: item, label: Item, widget: string }, required: false }
               - { name: href, label: Link, widget: string, required: false }
@@ -285,6 +311,17 @@ collections:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string, required: false }
 
+      - file: sites/ncss/src/content/blog.md
+        label: Blog page
+        name: blog_index
+        fields:
+          - { name: layout, label: Layout, widget: hidden, default: layouts/blog-list.njk }
+          - { name: permalink, label: Permalink, widget: hidden, default: "/blog/" }
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta Description, widget: text, required: false }
+          - { name: titleText, label: Title text, widget: string, default: blog }
+          - { name: intro, label: Intro, widget: string, required: false }
+
   # Folder collection — one entry per project markdown file. Fields are FLAT
   # (top level), matching the frontmatter contract in
   # layouts/portfolio-detail.njk.
@@ -306,10 +343,10 @@ collections:
         label: Card image
         widget: object
         required: false
-        hint: 'Projects without a card image are hidden from the portfolio grid and home page.'
+        hint: 'Optional. Without one, the card uses the featured video poster, then the first project image, then a gray placeholder.'
         fields:
-          - { name: src, label: Image, widget: image, choose_url: false }
-          - { name: alt, label: Alt, widget: string }
+          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+          - { name: alt, label: Alt, widget: string, required: false }
       - name: featuredVideo
         label: Featured video
         widget: object
@@ -362,3 +399,84 @@ collections:
               - { name: alt, label: Alt, widget: string }
       - { name: mediaCredit, label: Media credit, widget: string, required: false }
       - { name: body, label: Project write-up, widget: markdown }
+
+  # Office market pages, one per market at /offices/<slug>/. A page is built
+  # only while "Published" is on (content/markets/markets.11tydata.js).
+  - name: markets
+    label: Office Market Pages
+    label_singular: Market Page
+    folder: sites/ncss/src/content/markets
+    create: true
+    slug: "{{slug}}"
+    filter: { field: layout, value: layouts/market.njk }
+    fields:
+      - { name: layout, label: Layout, widget: hidden, default: layouts/market.njk }
+      - { name: published, label: Published, widget: boolean, default: false, hint: 'Off keeps this page out of the website. Turn on when the content is ready.' }
+      - { name: market, label: Market name, widget: string, hint: 'Shown as the page heading, e.g. Omaha.' }
+      - { name: title, label: Page title, widget: string, hint: 'Browser tab and search result title.' }
+      - { name: description, label: Meta Description, widget: text, required: false }
+      - { name: address, label: Address, widget: text, required: false, hint: 'One line per address line. Shows a map link.' }
+      - { name: phone, label: Phone, widget: string, required: false }
+      - { name: email, label: Email, widget: string, required: false, hint: 'Optional. Public addresses attract spam.' }
+      - { name: serviceArea, label: Service area, widget: markdown, required: false, hint: 'Cities, counties or states this office covers. A bullet list works well.' }
+      - name: hero
+        label: Hero image
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image, choose_url: false }
+          - { name: alt, label: Alt, widget: string, required: false }
+      - name: projects
+        label: Local projects
+        widget: relation
+        collection: projects
+        search_fields: [title, location]
+        value_field: "{{slug}}"
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: 'Pick existing portfolio projects. They show as cards. Projects without a card image are skipped.'
+      - name: map
+        label: Map
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Optional. The map block shows whenever Address is filled in.'
+        fields:
+          - { name: href, label: Map link override, widget: string, required: false, hint: 'Leave blank to link to a map search for the address.' }
+          - name: image
+            label: Static map image
+            widget: object
+            required: false
+            fields:
+              - { name: src, label: Image, widget: image, choose_url: false }
+              - { name: alt, label: Alt, widget: string, required: false }
+      - { name: body, label: Intro, widget: markdown, required: false }
+
+  # Blog posts. One markdown file per post. Layout and URL (/blog/<slug>/) come
+  # from src/content/blog/blog.11tydata.js, so there are no layout or permalink
+  # fields. A post with Draft on is not built. Saving commits straight to main
+  # (no editorial workflow), so Draft is the publish switch.
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: sites/ncss/src/content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Shown on the post. Newest posts list first.' }
+      - { name: author, label: Author, widget: string, required: false }
+      - { name: description, label: Summary / meta description, widget: text, required: false, hint: 'One or two sentences. Shows on the blog list and in search results.' }
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        hint: 'Optional. Shows on the blog list and at the top of the post.'
+        fields:
+          - { name: src, label: Image, widget: image, choose_url: false }
+          - { name: alt, label: Alt text, widget: string, hint: 'Describe the image for people who cannot see it.' }
+      - { name: draft, label: Draft, widget: boolean, default: true, hint: 'On = hidden from the site. Turn off, then Save, to publish.' }
+      - { name: body, label: Post, widget: markdown }

@@ -12,6 +12,9 @@
       title        string                             e.g. "roller shades"
       navLabel?    string                             shorter menu label, default title
       body?        string (markdown)                  category description
+      options?     { heading?, intro? (markdown),     optional card grid under the
+                     items: [{ title, body?,          description, e.g. pergola
+                       image?: { src, alt } }] }      roof configurations
       groups?      [{ heading?, items: [{ name, logo? }] }]
                                                       manufacturers; heading labels a
                                                       group (e.g. "Hardware")
@@ -49,6 +52,24 @@
             <section class="product-line" id="{{ _id }}" aria-labelledby="{{ _id }}-title">
               <h2 class="product-line__title" id="{{ _id }}-title"><span class="product-line__mark" aria-hidden="true">\</span>{{ category.title }}</h2>
               {% if category.body %}<div class="prose__body product-line__body">{{ category.body | md | safe }}</div>{% endif %}
+              {% set _opts = category.options %}
+              {% if _opts and _opts.items and _opts.items.length %}
+                <div class="option-cards">
+                  {% if _opts.heading %}<h3 class="product-line__group">{{ _opts.heading }}</h3>{% endif %}
+                  {% if _opts.intro %}<div class="prose__body product-line__body">{{ _opts.intro | md | safe }}</div>{% endif %}
+                  <ul class="option-cards__list">
+                    {% for card in _opts.items %}
+                      <li class="option-card">
+                        {% if card.image and card.image.src %}
+                          <div class="option-card__media">{% image card.image.src, card.image.alt or '', "(min-width: 960px) 20vw, (min-width: 640px) 45vw, 100vw", "lazy" %}</div>
+                        {% endif %}
+                        <h4 class="option-card__title">{{ card.title }}</h4>
+                        {% if card.body %}<p class="option-card__text">{{ card.body }}</p>{% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
               {% for group in category.groups %}
                 {% if group.heading %}<h3 class="product-line__group">{{ group.heading }}</h3>{% endif %}
                 {% set _logos = [] %}
