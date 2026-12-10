@@ -78,16 +78,6 @@
         </header>
         {% set contactForm = { action: contactForm.action, formName: contactForm.formName } %}
         {% include "contact-form.njk" %}
-        {% if site.founders %}
-          <ul class="home-contact__founders">
-            {% for founder in site.founders %}
-              <li>
-                {% set founder = { name: founder.name, email: founder.email, phone: founder.phone, variant: 'inline' } %}
-                {% include "founder-card.njk" %}
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
       </div>
     </section>
   {% endif %}
