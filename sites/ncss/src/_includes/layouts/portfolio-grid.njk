@@ -8,11 +8,11 @@
 
       <ul class="project-grid" style="margin-block-start: var(--space-xl);">
         {% for entry in collections.projects %}
-          {% if entry.data.cardImage %}
+          {% if entry.data.cardImageResolved %}
             {% set project = {
               title: entry.data.title,
               href: entry.url,
-              image: entry.data.cardImage
+              image: entry.data.cardImageResolved
             } %}
             <li>{% include "project-card.njk" %}</li>
           {% endif %}

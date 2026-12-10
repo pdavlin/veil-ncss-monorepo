@@ -143,6 +143,7 @@ collections:
                 fields:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string }
+              - { name: kicker, label: Date and place line, widget: string, required: false, hint: 'Small all-caps line above the summary, e.g. "2022 · multiple healthcare systems · omaha, ne".' }
               - { name: summary, label: Summary, widget: markdown, required: false }
               - { name: takeaways, label: Takeaways, widget: list, field: { name: item, label: Item, widget: string }, required: false }
               - { name: href, label: Link, widget: string, required: false }
@@ -285,6 +286,17 @@ collections:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string, required: false }
 
+      - file: sites/ncss/src/content/blog.md
+        label: Blog page
+        name: blog_index
+        fields:
+          - { name: layout, label: Layout, widget: hidden, default: layouts/blog-list.njk }
+          - { name: permalink, label: Permalink, widget: hidden, default: "/blog/" }
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta Description, widget: text, required: false }
+          - { name: titleText, label: Title text, widget: string, default: blog }
+          - { name: intro, label: Intro, widget: string, required: false }
+
   # Folder collection — one entry per project markdown file. Fields are FLAT
   # (top level), matching the frontmatter contract in
   # layouts/portfolio-detail.njk.
@@ -306,10 +318,10 @@ collections:
         label: Card image
         widget: object
         required: false
-        hint: 'Projects without a card image are hidden from the portfolio grid and home page.'
+        hint: 'Optional. Without one, the card uses the featured video poster, then the first project image, then a gray placeholder.'
         fields:
-          - { name: src, label: Image, widget: image, choose_url: false }
-          - { name: alt, label: Alt, widget: string }
+          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+          - { name: alt, label: Alt, widget: string, required: false }
       - name: featuredVideo
         label: Featured video
         widget: object
@@ -362,3 +374,31 @@ collections:
               - { name: alt, label: Alt, widget: string }
       - { name: mediaCredit, label: Media credit, widget: string, required: false }
       - { name: body, label: Project write-up, widget: markdown }
+
+  # Blog posts. One markdown file per post. Layout and URL (/blog/<slug>/) come
+  # from src/content/blog/blog.11tydata.js, so there are no layout or permalink
+  # fields. A post with Draft on is not built. Saving commits straight to main
+  # (no editorial workflow), so Draft is the publish switch.
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: sites/ncss/src/content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Shown on the post. Newest posts list first.' }
+      - { name: author, label: Author, widget: string, required: false }
+      - { name: description, label: Summary / meta description, widget: text, required: false, hint: 'One or two sentences. Shows on the blog list and in search results.' }
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        hint: 'Optional. Shows on the blog list and at the top of the post.'
+        fields:
+          - { name: src, label: Image, widget: image, choose_url: false }
+          - { name: alt, label: Alt text, widget: string, hint: 'Describe the image for people who cannot see it.' }
+      - { name: draft, label: Draft, widget: boolean, default: true, hint: 'On = hidden from the site. Turn off, then Save, to publish.' }
+      - { name: body, label: Post, widget: markdown }
