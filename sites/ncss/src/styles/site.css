@@ -309,6 +309,48 @@
     text-transform: uppercase;
     margin: var(--space-m) 0 var(--space-s);
   }
+  /* option cards: titled grid under a category's text (pergola roofs) */
+  .option-cards {
+    margin-block: var(--space-l) var(--space-m);
+  }
+  .option-cards__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  .option-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface-default);
+  }
+  .option-card__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-s);
+    margin-block-end: var(--space-2xs);
+  }
+  .option-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-step-1);
+    line-height: var(--leading-snug);
+    margin: 0;
+  }
+  .option-card__text {
+    margin: 0;
+    font-size: var(--text-step--1);
+    color: var(--color-text-muted);
+  }
   .product-line__note {
     margin-block-start: var(--space-s);
     color: var(--color-text-muted);

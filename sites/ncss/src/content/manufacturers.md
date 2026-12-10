@@ -97,6 +97,23 @@ categories:
     navLabel: "pergolas, awnings & canopies"
     body: |
       Outdoor structures turn unused exterior square footage into year-round, revenue-generating spaces. NCSS provides louvered pergolas, retractable awnings, and integrated shade structures for restaurants, hotel terraces, amenity decks, and courtyards. These products are as much structure as shade, so attachment, drainage, and integrated lighting or heat are all items we’ll help you coordinate during the sales and install process.
+    options:
+      heading: Pergola roof configurations
+      intro: |
+        Pergola frames remain fairly consistent brand to brand, but the roof options are what allow you full customization. NCSS offers nearly any roof configurations through our multiple vendor partnerships, so we can match the roof to how the space is used, the local weather, the project budget, and your vision.
+      items:
+        - title: Motorized louvered
+          body: "Rotating aluminum blades open for airflow and close watertight. Rain and wind sensors can close the roof automatically."
+        - title: Non-motorized louvered
+          body: "The same adjustable blades with manual operation, at a lower cost."
+        - title: Retractable fabric
+          body: "A waterproof fabric canopy that extends or stacks back on demand for full open sky – manual or motorized operation."
+        - title: Fixed solid
+          body: "Solid or insulated aluminum panels for permanent sun and rain protection."
+        - title: Fixed slat
+          body: "Open, evenly spaced slats for filtered shade and a classic pergola look."
+        - title: Polycarbonate / glass
+          body: "Translucent panels that keep rain out and let daylight through."
     groups:
       - items:
           - { name: "Brustor", logo: /assets/img/manufacturers/brustor.png }
