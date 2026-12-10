@@ -134,7 +134,7 @@ collections:
                 widget: object
                 fields:
                   - { name: label, label: Label, widget: string }
-                  - { name: href, label: URL (page or PDF), widget: string }
+                  - { name: href, label: Link (PDF or page), widget: file, choose_url: true, hint: 'Upload or choose a PDF, or use "Insert from URL" for a page such as /contact/. A PDF link gets a download icon.' }
               - name: position
                 label: Position
                 widget: select
@@ -214,6 +214,7 @@ collections:
                 fields:
                   - { name: src, label: Image, widget: image, choose_url: false }
                   - { name: alt, label: Alt, widget: string }
+              - { name: kicker, label: Date and place line, widget: string, required: false, hint: 'Small all-caps line above the summary, e.g. "2022 · multiple healthcare systems · omaha, ne".' }
               - { name: summary, label: Summary, widget: markdown, required: false }
               - { name: takeaways, label: Takeaways, widget: list, field: { name: item, label: Item, widget: string }, required: false }
               - { name: href, label: Link, widget: string, required: false }
@@ -301,10 +302,10 @@ collections:
         label: Card image
         widget: object
         required: false
-        hint: 'Projects without a card image are hidden from the portfolio grid and home page.'
+        hint: 'Optional. Without one, the card uses the featured video poster, then the first project image, then a gray placeholder.'
         fields:
-          - { name: src, label: Image, widget: image, choose_url: false }
-          - { name: alt, label: Alt, widget: string }
+          - { name: src, label: Image, widget: image, choose_url: false, required: false }
+          - { name: alt, label: Alt, widget: string, required: false }
       - name: featuredVideo
         label: Featured video
         widget: object

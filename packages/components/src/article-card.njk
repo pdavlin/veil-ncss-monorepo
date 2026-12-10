@@ -4,7 +4,8 @@
     image: { src, alt }
     title: string
     author?: string
-    summary?: string                markdown or HTML
+    kicker?: string                 small all-caps line above the summary
+    summary?: string                markdown
     takeaways?: string[]
     href?: string                   link target for the title (and image)
     side?: 'left' | 'right'         desktop image position (default 'left')
@@ -39,7 +40,9 @@
       {% endif %}
     </h3>
     {% if article.author %}<p class="article-card__author">{{ article.author }}</p>{% endif %}
-    {% if article.summary %}<div class="article-card__summary">{{ article.summary | md | safe }}</div>{% endif %}
+    {% if article.kicker or article.summary %}<div class="article-card__summary">
+      {%- if article.kicker %}<p><span class="kicker">{{ article.kicker }}</span></p>
+{% endif %}{{ article.summary | md | safe if article.summary }}</div>{% endif %}
     {% if article.takeaways and article.takeaways.length %}
       <div class="article-card__takeaways">
         {% for item in article.takeaways %}

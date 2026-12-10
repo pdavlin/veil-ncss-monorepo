@@ -61,12 +61,6 @@ export default {
     ],
   },
   social: [],
-  // Founder email + phone intentionally omitted — direct addresses get
-  // scraped by bots. Contact form is the public path. Components gate on
-  // {% if founder.email %} / {% if founder.phone %} so they render
-  // cleanly without these fields.
-  founders: [
-    { name: 'Ben MacKenzie, PE', role: 'Founder' },
-    { name: 'Adam MacKenzie, PE', role: 'Founder' },
-  ],
+  // Founder names removed from the public site. No `founders` key: the
+  // contact and home layouts skip the founder cards when it is absent.
 };
