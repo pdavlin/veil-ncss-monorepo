@@ -1,0 +1,11 @@
+# Send every host and scheme variant to https://ncss.build in one hop.
+# Rules with a full URL in the first column match on host and scheme. The
+# bang forces the rule even when a file exists. Netlify would otherwise send
+# http://www to https://www first and then to the apex, which is two hops.
+# This file is copied into the NCSS build only, so the Veil site is unaffected.
+http://www.ncss.build/*     https://ncss.build/:splat  301!
+https://www.ncss.build/*    https://ncss.build/:splat  301!
+http://goncss.com/*         https://ncss.build/:splat  301!
+https://goncss.com/*        https://ncss.build/:splat  301!
+http://www.goncss.com/*     https://ncss.build/:splat  301!
+https://www.goncss.com/*    https://ncss.build/:splat  301!

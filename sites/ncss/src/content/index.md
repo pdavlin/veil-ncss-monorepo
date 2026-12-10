@@ -2,6 +2,7 @@
 layout: layouts/home.njk
 permalink: /
 title: engineered shading
+seoTitle: "ncss.build: engineered shading"
 description: National Commercial Shading Solutions — your partner in translating a client's vision into a functioning and integrated shading system that works in harmony with surrounding trades.
 homeHero:
   wordmark: NCSS

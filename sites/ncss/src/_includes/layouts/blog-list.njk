@@ -1,0 +1,40 @@
+{% extends "layouts/base.njk" %}
+{#
+  Blog list. Frontmatter: title, description, titleText?, intro?
+  Posts come from collections.blog (newest first, drafts excluded).
+#}
+{% block content %}
+  <section class="page-section page-section--wide">
+    <div class="page-section__inner">
+      {% set pageTitle = { text: titleText or 'blog', as: 'h1' } %}
+      {% include "page-title.njk" %}
+      {% if intro %}<p class="prose__body" style="max-width: var(--measure-prose); margin-block-start: var(--space-s);">{{ intro }}</p>{% endif %}
+
+      {% if collections.blog.length %}
+        <ul class="project-grid" style="margin-block-start: var(--space-xl);">
+          {% for post in collections.blog %}
+            <li>
+              <article class="project-card blog-card" data-component="project-card">
+                <a class="project-card__link" href="{{ post.url }}">
+                  {% if post.data.cover and post.data.cover.src %}
+                    <div class="project-card__media">
+                      {% image post.data.cover.src, (post.data.cover.alt or post.data.title), "(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw", "lazy" %}
+                    </div>
+                  {% endif %}
+                  <div class="project-card__body blog-card__body">
+                    <p class="kicker">{{ post.date | postDate }}{% if post.data.author %} · {{ post.data.author }}{% endif %}</p>
+                    <h2 class="project-card__title">{{ post.data.title }}</h2>
+                    {% if post.data.description %}<p class="blog-card__summary">{{ post.data.description }}</p>{% endif %}
+                    <span class="project-card__cta">Read post</span>
+                  </div>
+                </a>
+              </article>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="prose__body" style="margin-block-start: var(--space-xl);">No posts yet.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
