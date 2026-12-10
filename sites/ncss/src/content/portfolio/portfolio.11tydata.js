@@ -34,6 +34,11 @@ function excerpt(markdown) {
 
 export default {
   eleventyComputed: {
+    // Link previews (og:image) use the project's card image.
+    ogImage: (data) =>
+      data.page.fileSlug !== 'portfolio' && data.cardImage?.src
+        ? { src: data.cardImage.src, alt: data.cardImage.alt }
+        : undefined,
     // base.njk renders metaDescription in place of description when set.
     metaDescription: (data) => {
       if (data.page.fileSlug === 'portfolio') return data.description;
