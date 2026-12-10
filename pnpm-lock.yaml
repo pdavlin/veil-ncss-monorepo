@@ -103,6 +103,9 @@ importers:
       nunjucks:
         specifier: ^3.2.4
         version: 3.2.4(chokidar@3.6.0)
+      sharp:
+        specifier: ^0.33.5
+        version: 0.33.5
 
   sites/veil:
     dependencies:
