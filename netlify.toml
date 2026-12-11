@@ -10,6 +10,9 @@
 # pnpm picks up the workspace from pnpm-workspace.yaml at the build root.
 # a11y check is intentionally not run on Netlify — Playwright/chromium
 # isn't in the build image. CI handles a11y.
+[build]
+  ignore = "bash scripts/netlify-ignore.sh"
+
 [build.environment]
   NODE_VERSION = "20"
   PNPM_VERSION = "9"
