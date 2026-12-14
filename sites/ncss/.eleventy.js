@@ -4,6 +4,8 @@ import nunjucks from 'nunjucks';
 import { registerComponents, registerImageShortcode } from '@veil-ncss/components/eleventy.config.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findFaviconSource, generateFavicons } from './lib/favicons.js';
+import site from './src/_data/site.js';
 import { absoluteUrl, organizationJsonLd, projectJsonLd } from './lib/structured-data.js';
 
 export default function (eleventyConfig) {
@@ -67,6 +69,24 @@ export default function (eleventyConfig) {
     return d && !Number.isNaN(d.getTime())
       ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
       : '';
+  });
+
+  // Favicons: generated from src/assets/favicon/source.svg|png when it exists
+  // (see lib/favicons.js). base.njk reads `favicon` to emit the head tags.
+  const faviconSource = findFaviconSource(here);
+  eleventyConfig.addGlobalData('favicon', {
+    available: Boolean(faviconSource),
+    svg: Boolean(faviconSource?.endsWith('.svg')),
+  });
+  eleventyConfig.on('eleventy.before', async () => {
+    const written = await generateFavicons({
+      siteRoot: here,
+      outputDir: path.join(here, '_site'),
+      site,
+      themeColor: '#05674C',
+      backgroundColor: '#ffffff',
+    });
+    if (!written.length) console.warn('[favicon] no src/assets/favicon/source.svg or source.png; skipping favicon set');
   });
 
   // Local-image responsive pipeline (avif/webp + srcset + width/height).
